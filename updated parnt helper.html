@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Parent Screaming Saver</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+    background-color: #f0f8ff;
+  }
+  h2 { color: #1e90ff; }
+  input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 18px;
+  }
+  button {
+    padding: 12px 20px;
+    font-size: 18px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1e90ff;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover { background-color: #104e8b; }
+  .quick-phrases {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .quick-phrases button {
+    flex: 0 0 45%;
+    margin: 8px;
+  }
+</style>
+</head>
+<body>
+<h2>Parent Voice Helper</h2>
+
+<input id="textBox" placeholder="Type command here">
+<button onclick="speak()">Speak</button>
+
+<h3>Quick Phrases</h3>
+<div class="quick-phrases">
+  <button onclick="speakText('Get some water')">Get some water</button>
+  <button onclick="speakText('Start studying')">Start studying</button>
+  <button onclick="speakText('Close the TV')">Close the TV</button>
+  <button onclick="speakText('Come here')">Come here</button>
+  <button onclick="speakText('Go down to play')">Go down to play</button>
+</div>
+
+<script>
+function speak() {
+  const text = document.getElementById('textBox').value;
+  speakText(text);
+}
+
+function speakText(text) {
+  // Stop any ongoing speech first
+  speechSynthesis.cancel();
+
+  const msg = new SpeechSynthesisUtterance(text);
+
+  // Pick an Indian English voice if available
+  const voices = speechSynthesis.getVoices();
+  msg.voice = voices.find(voice => voice.lang.includes('en-IN') || voice.name.includes('Indian')) || voices[0];
+  
+  msg.rate = 1;  // normal speed
+  msg.pitch = 1; // normal pitch
+  speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
